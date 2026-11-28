@@ -35,8 +35,8 @@ export function Navbar() {
 
   return (
     <>
-      <header className="px-4 pt-4 sm:px-6 lg:px-12">
-        <div className="mx-auto flex h-20 w-full items-center justify-between rounded-2xl bg-[#141414] px-6 shadow-xl shadow-black/20 ring-1 ring-white/5 sm:px-8">
+      <header className="absolute inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-[58px] w-full max-w-[1320px] items-center justify-between rounded-xl bg-[#141414] px-7 shadow-xl shadow-black/20 ring-1 ring-white/5 sm:px-8">
           {/* Brand */}
           <Link href="/" className="flex shrink-0 items-center">
             <Image
@@ -44,18 +44,18 @@ export function Navbar() {
               alt="HireLoop"
               width={160}
               height={44}
-              className="h-10 w-auto"
+              className="h-8 w-auto"
               preload
             />
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden items-center gap-10 md:flex">
+          <nav className="hidden items-center gap-7 md:flex">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-neutral-300 transition-colors hover:text-white"
+                className="text-[11px] font-medium text-neutral-400 transition-colors hover:text-white"
               >
                 {link.name}
               </Link>
@@ -72,7 +72,7 @@ export function Navbar() {
 
             <Link
               href="/sign-up"
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-indigo-500 px-6 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-[#5b5cf0] px-5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
             >
               Get Started
             </Link>

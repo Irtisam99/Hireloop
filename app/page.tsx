@@ -1,9 +1,5 @@
-import { Button } from "@/components/ui/button"
+import { Hero } from "@/components/hero"
 
 export default function Page() {
-  return (
-    <div className="flex min-h-svh p-6">
-
-    </div>
-  )
+  return <Hero />
 }
