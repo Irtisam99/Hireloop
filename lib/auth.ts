@@ -14,7 +14,10 @@ export const auth = betterAuth({
         additionalFields: {
             role: {
                 type: ['seeker','recruiter','admin'],
-                input: false
+                required: false,
+                defaultValue: 'seeker',
+                // Allow the role to be sent from the sign-up form
+                input: true
             }
         }
     },

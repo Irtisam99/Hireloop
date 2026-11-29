@@ -2,7 +2,16 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Eye, EyeOff, Lock, Mail, User } from "lucide-react"
+import {
+  Briefcase,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  Search,
+  ShieldCheck,
+  User,
+} from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { authClient } from "@/lib/auth-client"
@@ -15,12 +24,25 @@ export type SignInFormData = {
   remember: boolean
 }
 
+export type UserRole = "seeker" | "recruiter" | "admin"
+
 export type SignUpFormData = {
   name: string
   email: string
   password: string
   confirmPassword: string
+  role: UserRole
 }
+
+const ROLES: {
+  value: UserRole
+  label: string
+  icon: React.ComponentType<{ className?: string }>
+}[] = [
+  { value: "seeker", label: "Job Seeker", icon: Search },
+  { value: "recruiter", label: "Recruiter", icon: Briefcase },
+  { value: "admin", label: "Admin", icon: ShieldCheck },
+]
 
 const COPY = {
   "sign-in": {
@@ -71,6 +93,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         email: String(formData.get("email") ?? ""),
         password: String(formData.get("password") ?? ""),
         confirmPassword: String(formData.get("confirmPassword") ?? ""),
+        role: (formData.get("role") as UserRole | null) ?? "seeker",
       }
       // TODO: integrate sign-up (e.g. authClient.signUp.email)
 
@@ -82,9 +105,11 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         name: datas.name,
         email: datas.email,
         password: datas.password,
+        role: datas.role,
         callbackURL: "/"
       })
 
+      console.log("Sign-up response:", { data, error })
     }
   }
 
@@ -122,6 +147,31 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
       </div>
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+        {mode === "sign-up" && (
+          <fieldset className="flex flex-col gap-1.5">
+            <legend className="mb-1.5 text-sm font-medium text-neutral-300">
+              I am a
+            </legend>
+            <div className="grid grid-cols-3 gap-2">
+              {ROLES.map(({ value, label, icon: Icon }) => (
+                <label key={value} className="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="role"
+                    value={value}
+                    defaultChecked={value === "seeker"}
+                    className="peer sr-only"
+                  />
+                  <span className="flex flex-col items-center gap-1.5 rounded-lg border border-white/10 bg-[#0a0a0a] px-2 py-3 text-xs font-medium text-neutral-400 transition-colors peer-checked:border-[#5b5cf0] peer-checked:bg-[#5b5cf0]/10 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#5b5cf0]/50 hover:text-white">
+                    <Icon className="h-4 w-4" />
+                    {label}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+
         {mode === "sign-up" && (
           <Field
             id="name"
