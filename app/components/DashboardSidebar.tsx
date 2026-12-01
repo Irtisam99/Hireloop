@@ -21,10 +21,12 @@ import {
   CreditCard,
   FileText,
   LayoutDashboard,
+  PlusCircle,
   Settings,
   Users,
   type LucideIcon,
 } from "lucide-react"
+import Link from "next/link"
 
 export type UserRole = "seeker" | "recruiter" | "admin"
 
@@ -48,6 +50,7 @@ const menuItemsByRole: Record<UserRole, MenuItem[]> = {
     { id: "recruiter-dashboard", name: "Dashboard", url: "/dashboard/recruiter", icon: LayoutDashboard },
     { id: "recruiter-company", name: "My Company", url: "/dashboard/recruiter/company", icon: Building2 },
     { id: "recruiter-manage-jobs", name: "Manage Jobs", url: "/dashboard/recruiter/jobs", icon: Briefcase },
+    { id: "recruiter-add-jobs", name: "Add Jobs", url: "/dashboard/recruiter/jobs/new", icon: PlusCircle },
     { id: "recruiter-applications", name: "Applications", url: "/dashboard/recruiter/applications", icon: FileText },
     { id: "recruiter-settings", name: "Settings", url: "/dashboard/recruiter/settings", icon: Settings },
   ],
@@ -62,7 +65,7 @@ const menuItemsByRole: Record<UserRole, MenuItem[]> = {
 }
 
 export function DashboardSidebar() {
-  const {data:session,isPending}=useSession()
+  const { data: session, isPending } = useSession()
   const role = (session?.user?.role || "seeker") as UserRole
 
   return (
@@ -77,7 +80,7 @@ export function DashboardSidebar() {
           <SidebarMenu>
             {menuItemsByRole[role].map((item) => (
               <SidebarMenuItem key={item.id}>
-                <SidebarMenuButton render={<a href={item.url} />}>
+                <SidebarMenuButton render={<Link href={item.url} />}>
                   <item.icon />
                   <span>{item.name}</span>
                 </SidebarMenuButton>
@@ -85,7 +88,7 @@ export function DashboardSidebar() {
             ))}
 
           </SidebarMenu>
-          
+
         </SidebarGroup>
 
 

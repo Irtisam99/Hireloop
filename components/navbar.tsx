@@ -8,16 +8,17 @@ import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useSession, signOut } from "@/lib/auth-client"
 
-const NAV_LINKS = [
-  { name: "Browse Jobs", href: "/jobs" },
-  { name: "Company", href: "/companies" },
-  { name: "Pricing", href: "/pricing" },
-] as const
+
 
 export function Navbar() {
   const { data: session } = useSession()
 
-
+  const NAV_LINKS = [
+    { name: "Browse Jobs", href: "/jobs" },
+    { name: "Company", href: "/companies" },
+    { name: "Pricing", href: "/pricing" },
+    { name: "Dashboard", href: `/dashboard/${session?.user?.role || "seeker"}` },
+  ] as const
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
 
   // Close the drawer with Escape and lock body scroll while it is open.
@@ -177,7 +178,7 @@ export function Navbar() {
                 onClick={() => {
                   signOut()
                   setIsMobileMenuOpen(false)
-                }} 
+                }}
                 className="mt-4 text-m font-medium text-white hover:text-indigo-300 mr-40"
               >
                 Sign Out
