@@ -15,6 +15,7 @@ import {
 
 import { cn } from "@/lib/utils"
 import { authClient } from "@/lib/auth-client"
+import { useRouter } from "next/navigation"
 
 type AuthMode = "sign-in" | "sign-up"
 
@@ -64,6 +65,7 @@ const COPY = {
 } as const
 
 export function AuthForm({ mode }: { mode: AuthMode }) {
+  const router=useRouter()
   const copy = COPY[mode]
   const [showPassword, setShowPassword] = React.useState(false)
 
@@ -110,6 +112,10 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
       })
 
       console.log("Sign-up response:", { data, error })
+      if(!error){
+        router.push("/")
+      }
+    
     }
   }
 

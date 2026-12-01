@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Menu, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useSession, signOut } from "@/lib/auth-client"
 
 const NAV_LINKS = [
   { name: "Browse Jobs", href: "/jobs" },
@@ -14,6 +15,9 @@ const NAV_LINKS = [
 ] as const
 
 export function Navbar() {
+  const { data: session } = useSession()
+
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false)
 
   // Close the drawer with Escape and lock body scroll while it is open.
@@ -63,19 +67,37 @@ export function Navbar() {
 
             <span className="h-7 w-px bg-white/15" aria-hidden="true" />
 
-            <Link
-              href="/sign-in"
-              className="text-sm font-medium text-indigo-400 transition-colors hover:text-indigo-300"
-            >
-              Sign In
-            </Link>
+            {
+              session?.user ?
 
-            <Link
-              href="/sign-up"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-[#5b5cf0] px-5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
-            >
-              Get Started
-            </Link>
+                <>
+                  <span className="text-sm font-medium text-white">
+                    Welcome {session.user.name}
+                  </span>
+                  <button
+                    onClick={() => signOut()}
+                    className="text-sm font-medium text-white hover:text-indigo-300"
+                  >
+                    Sign Out
+                  </button>
+                </>
+                : <>
+                  <Link
+                    href="/sign-in"
+                    className="text-sm font-medium text-indigo-400 transition-colors hover:text-indigo-300"
+                  >
+                    Sign In
+                  </Link>
+
+                  <Link
+                    href="/sign-up"
+                    className="inline-flex h-10 items-center justify-center rounded-lg bg-[#5b5cf0] px-5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500"
+                  >
+                    Get Started
+                  </Link>
+
+                </>
+            }
           </nav>
 
           {/* Mobile toggle */}
@@ -145,22 +167,42 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="mt-auto flex flex-col gap-3 pt-6">
-          <Link
-            href="/sign-in"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-white/15 text-sm font-medium text-indigo-400 transition-colors hover:bg-white/5"
-          >
-            Sign In
-          </Link>
-          <Link
-            href="/sign-up"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-indigo-500 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
-          >
-            Get Started
-          </Link>
-        </div>
+        {
+          session?.user ?
+            <>
+              <span className="mt-auto text-xl font-medium text-white">
+                Welcome {session.user.name}
+              </span>
+              <button
+                onClick={() => {
+                  signOut()
+                  setIsMobileMenuOpen(false)
+                }} 
+                className="mt-4 text-m font-medium text-white hover:text-indigo-300 mr-40"
+              >
+                Sign Out
+              </button>
+            </>
+
+            : <>
+              <div className="mt-auto flex flex-col gap-3 pt-6">
+                <Link
+                  href="/sign-in"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="inline-flex h-11 w-full items-center justify-center rounded-xl border border-white/15 text-sm font-medium text-indigo-400 transition-colors hover:bg-white/5"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/sign-up"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-indigo-500 text-sm font-semibold text-white transition-colors hover:bg-indigo-600"
+                >
+                  Get Started
+                </Link>
+              </div>
+            </>
+        }
       </div>
     </>
   )
