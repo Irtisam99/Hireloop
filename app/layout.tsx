@@ -4,6 +4,8 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/navbar"
 import { cn } from "@/lib/utils";
+import SiteNavbar from "@/components/SiteNavbar";
+import { Toaster } from "sonner";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'})
 
@@ -24,8 +26,9 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
     >
       <body className="bg-[#0a0a0a]">
+          <Toaster richColors></Toaster>
           <ThemeProvider>
-          <Navbar />
+            <SiteNavbar></SiteNavbar>
           {children}
           </ThemeProvider>
       </body>
