@@ -14,7 +14,7 @@ export function Navbar() {
   const { data: session } = useSession()
 
   const NAV_LINKS = [
-    { name: "Browse Jobs", href: "/jobs" },
+    { name: "Browse Jobs", href: "/browse-jobs" },
     { name: "Company", href: "/companies" },
     { name: "Pricing", href: "/pricing" },
     { name: "Dashboard", href: `/dashboard/${session?.user?.role || "seeker"}` },
