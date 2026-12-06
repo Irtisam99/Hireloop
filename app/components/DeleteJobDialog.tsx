@@ -15,7 +15,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
-import { JobListing } from "../dashboard/recruiter/jobs/page"
+import type { JobListing } from "@/lib/types/jobs"
 import { deleteJob } from "@/lib/actions/jobs";
 import { useState } from "react";
 import {toast} from 'sonner'

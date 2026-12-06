@@ -11,21 +11,13 @@ import {
     Pencil,
     Plus,
     Settings,
-    Trash2,
     Users,
     type LucideIcon,
 } from "lucide-react"
 
-import type { NewJob } from "@/components/new-job-form"
 import { getJobs } from "@/lib/api/jobs"
 import { DeleteJobDialog } from "@/app/components/DeleteJobDialog"
-
-export type JobListing = NewJob & {
-    id: string
-    applicants: number
-    status: "Active" | "Expired"
-    postedAgo: string
-}
+import type { JobListing, NewJob } from "@/lib/types/jobs"
 const categoryIcons: Record<string, { icon: LucideIcon; className: string }> = {
     "Engineering & Tech": { icon: Code2, className: "bg-indigo-500/10 text-indigo-400" },
     Engineering: { icon: Code2, className: "bg-indigo-500/10 text-indigo-400" },
@@ -121,7 +113,7 @@ export default async function ManageJobsPage() {
                                     >
                                         <td className="px-3 py-3 sm:px-4">
                                             <div className="flex min-w-[165px] items-center gap-2.5">
-                                                <span className={`flex size-7 shrink-0 items-center justify-center rounded-md ${job.iconClassName}`}>
+                                                <span className={`flex size-7 shrink-0 items-center justify-center rounded-md ${categoryStyle.className}`}>
                                                     <Icon aria-hidden="true" className="size-4" />
                                                 </span>
                                                 <span className="min-w-0">

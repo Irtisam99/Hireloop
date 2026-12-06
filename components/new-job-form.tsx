@@ -17,6 +17,8 @@ import {
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { createJob } from "@/lib/actions/jobs"
+import type { NewJob } from "@/lib/types/jobs"
+import { useRouter } from "next/navigation"
 
 const JOB_CATEGORIES = [
   "Engineering & Tech",
@@ -29,33 +31,18 @@ const JOB_CATEGORIES = [
 const JOB_TYPES = ["Full-time", "Part-time", "Contract", "Internship"]
 const SALARY_FREQUENCIES = ["per hour", "per month", "per year"]
 
-export type NewJob = {
-  _id:string
-  title: string
-  company: string
-  category: string
-  jobType: string
-  isRemote: boolean
-  location: string
-  deadline: string
-  minSalary: number
-  maxSalary: number
-  salaryFrequency: string
-  responsibilities: string
-  requirements: string
-}
-
 export const NEW_JOB_FORM_ID = "new-job-form"
 
 export function NewJobForm() {
   const [jobType, setJobType] = useState(JOB_TYPES[0])
+  const router=useRouter()
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const formElement=e.currentTarget
+    const formElement = e.currentTarget
     const form = new FormData(e.currentTarget)
 
-    const job: NewJob = {
+    const job : NewJob = {
       title: String(form.get("title")),
       company: String(form.get("company")),
       category: String(form.get("category")),
@@ -68,19 +55,22 @@ export function NewJobForm() {
       salaryFrequency: String(form.get("salaryFrequency")),
       responsibilities: String(form.get("responsibilities")),
       requirements: String(form.get("requirements")),
+      applicants: 0,
+      status:"Active"
     }
 
     console.log(job)
 
-    const result=await createJob(job)
+    const result = await createJob(job)
 
-    if(result && result?.success){
+    if (result.insertedId) {
       formElement.reset()
       setJobType(JOB_TYPES[0])
       toast.success("Job created successfully!")
+      router.push('/dashboard/recruiter/jobs')
 
     }
-    
+
   }
 
   return (
