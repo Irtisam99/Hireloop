@@ -1,24 +1,13 @@
-import React from 'react';
-import { getJobs } from '@/lib/api/jobs';
+import { getJobs } from "@/lib/api/jobs"
+import type { NewJob } from "@/lib/types/jobs"
 
-const BrowseJobs = async({searchParams}:{searchParams:Promise<{[key: string]: string | string[] | undefined}>}) => {
-    
-    const search =await searchParams
-    const urlSearch =new URLSearchParams(search as Record<string, string>)
-    const query=urlSearch.toString()
-    console.log(query)
+import { BrowseJobsContent } from "./BrowseJobsContent"
 
-    const jobs=await getJobs(query)
-    return (
-        <div>
-            <h1>Browse Jobs</h1>
-            <ul>
-                {jobs.map((job) => (
-                    <li key={job._id}>{job.title} at {job.company}</li>
-                ))}
-            </ul>
-        </div>
-    );
-};
+export default async function BrowseJobsPage({searchParams}:{searchParams: Promise<{[key:string]:string | string[] | undefined}>}) {
+  const search = await searchParams
+  const urlSearch = new URLSearchParams(search as Record<string, string>)
+  const query = urlSearch.toString()
+  const jobs: NewJob[] = await getJobs(query)
 
-export default BrowseJobs;
+  return <BrowseJobsContent jobs={jobs} />
+}
