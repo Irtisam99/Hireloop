@@ -12,6 +12,14 @@ export type NewJob = {
   salaryFrequency: string
   responsibilities: string
   requirements: string
+  description?: string
+  experience?: string
+  skills?: string[]
+  benefits?: string[]
+  companySize?: string
+  industry?: string
+  companyWebsite?: string
+  isVerifiedEmployer?: boolean
   applicants?: number
   status?: "Active" | "Expired"
 }
