@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   User,
 } from "lucide-react"
-
+import { useSearchParams } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { authClient } from "@/lib/auth-client"
 import { useRouter } from "next/navigation"
@@ -68,6 +68,8 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
   const router=useRouter()
   const copy = COPY[mode]
   const [showPassword, setShowPassword] = React.useState(false)
+  const searchParams=useSearchParams()
+  const ridirectTo=searchParams.get("redirectTo")?? "/"
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -84,7 +86,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
       const {data,error}=await authClient.signIn.email({
         email: datas.email,
         password: datas.password,
-        callbackURL: "/"
+        callbackURL: ridirectTo
       })
 
       console.log("Sign-in response:", { data, error });

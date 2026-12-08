@@ -15,10 +15,11 @@ import {
   Wallet,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
-
+import { useSession } from "@/lib/auth-client"
 import type { NewJob } from "@/lib/types/jobs"
 import { getJobs } from "@/lib/api/jobs"
 import { getJobById } from "@/lib/api/jobs"
+import JobApply from "./JobApply"
 function formatCompensation(job: NewJob) {
   const period =
     job.salaryFrequency === "per year"
@@ -97,6 +98,9 @@ export default async function JobDetailsPage({
     notFound()
   }
 
+
+
+
   const responsibilities = toListItems(job.responsibilities)
   const requirements = toListItems(job.requirements)
   const skills = job.skills ?? []
@@ -139,12 +143,7 @@ export default async function JobDetailsPage({
             >
               <Bookmark aria-hidden="true" className="size-4" />
             </button>
-            <Link
-              href="/sign-in"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-white px-4 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Apply Now
-            </Link>
+            <JobApply job={job}></JobApply>
           </div>
         </section>
 

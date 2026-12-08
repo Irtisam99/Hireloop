@@ -3,7 +3,7 @@ import { DashboardSidebar } from "../components/DashboardSidebar";
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     return (
-        <SidebarProvider>
+        <SidebarProvider className="dark">
             <DashboardSidebar />
             <main className="min-h-svh min-w-0 flex-1">
                 <SidebarTrigger />
