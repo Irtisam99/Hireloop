@@ -6,6 +6,7 @@ import { useSession } from "@/lib/auth-client";
 import type { NewJob } from "@/lib/types/jobs"
 import { useRouter } from "next/navigation";
 import {toast} from  'sonner'
+import { getApplicationsCount } from "@/lib/actions/jobs";
 
 type JobApplyProps = {
     job: NewJob & { _id: string }
@@ -22,6 +23,16 @@ const JobApply = ({job}: JobApplyProps) => {
             router.push(`/sign-in?redirectTo=/browse-jobs/${job._id}`);
         }
         else if(user.role==='seeker'){
+            // Number of jobs applied by this user
+
+            const countResult=await getApplicationsCount(`applicantId=${user.id}`)
+
+            if(countResult.count >= 10) {
+                // ridrect to the payment page
+                router.push('/payment')
+                return
+            }
+            
             setIsSubmitting(true)
             try {
                 await applyToJob({
