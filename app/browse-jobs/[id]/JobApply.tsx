@@ -29,7 +29,7 @@ const JobApply = ({job}: JobApplyProps) => {
 
             if(countResult.count >= 10) {
                 // ridrect to the payment page
-                router.push('/payment')
+                router.push('/checkout')
                 return
             }
             

@@ -185,6 +185,7 @@ export default function SeekerApplicationsPage() {
   const firstItem = filteredApplications.length ? (currentPage - 1) * pageSize + 1 : 0
   const lastItem = Math.min(currentPage * pageSize, filteredApplications.length)
   const totalApplied = applications.filter((application) => !application.isArchived).length
+  const archivedCount = applications.filter((application) => application.isArchived).length
   const shortlisted = applications.filter(
     (application) => !application.isArchived && application.status === "Shortlisted",
   ).length
@@ -281,10 +282,11 @@ export default function SeekerApplicationsPage() {
 
         <section
           aria-label="Application statistics"
-          className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
+          className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5"
         >
           {[
             { label: "Total Applied", value: totalApplied.toString(), color: "text-neutral-100" },
+            { label: "Archived", value: archivedCount.toString(), color: "text-neutral-100" },
             { label: "Shortlisted", value: shortlisted.toString(), color: "text-neutral-100" },
             { label: "Interviews", value: interviews.toString(), color: "text-amber-400" },
             { label: "Success Rate", value: `${successRate}%`, color: "text-emerald-400" },
