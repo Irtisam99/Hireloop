@@ -1,7 +1,16 @@
 import Link from "next/link"
 import { ArrowLeft, LockKeyhole, ShieldCheck } from "lucide-react"
+import { toast } from 'sonner'
 
-const CheckoutPage = () => {
+const CheckoutPage = async ({ searchParams }: { searchParams: Promise<{ cancelled?: string }> }) => {
+
+  const { cancelled } = await searchParams;
+
+  if (cancelled) {
+    toast.error('Order cancelled');
+    console.log('Order cancelled');
+  }
+
   return (
     <main className="flex min-h-screen flex-col bg-[#080809] text-white">
       <div className="mx-auto grid w-full flex-1 grid-cols-1 gap-12 px-6 pt-10 pb-16 md:w-[80vw] md:max-w-[1000px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 md:px-0 md:pt-16">
@@ -122,12 +131,15 @@ const CheckoutPage = () => {
             </p>
           </div>
 
-          <button
-            type="button"
-            className="mt-4 h-[38px] w-full rounded-md bg-[#006ee6] text-xs font-semibold text-white shadow-lg shadow-blue-950/30 transition-colors hover:bg-[#0879f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-          >
-            Pay
-          </button>
+          <form action="/api/checkout_sessions" method="POST">
+            <button type="submit" role="link"
+              className="mt-4 h-[38px] w-full rounded-md bg-[#006ee6] text-xs font-semibold text-white shadow-lg shadow-blue-950/30 transition-colors hover:bg-[#0879f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+            >
+              Pay
+            </button>
+          </form>
+
+
         </section>
       </div>
 
