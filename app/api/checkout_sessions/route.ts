@@ -7,13 +7,16 @@ import { getSession } from '@/lib/core/server';
 export async function POST() {
   const userSession=await getSession()
 
-
+console.log('User Session:', userSession)
+console.log('User ID:', userSession?.user?.id)
+console.log('User Email:', userSession?.user?.email)
   try {
     const headersList = await headers()
     const origin = headersList.get('origin')
 
     // Create Checkout Sessions from body params.
     const session = await stripe.checkout.sessions.create({
+      
       line_items: [
         {
           // Provide the exact Price ID (for example, price_1234) of the product you want to sell

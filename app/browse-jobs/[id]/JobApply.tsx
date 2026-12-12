@@ -7,6 +7,7 @@ import type { NewJob } from "@/lib/types/jobs"
 import { useRouter } from "next/navigation";
 import {toast} from  'sonner'
 import { getApplicationsCount } from "@/lib/actions/jobs";
+import { getUserPremiumById } from "@/lib/api/users";
 
 type JobApplyProps = {
     job: NewJob & { _id: string }
@@ -23,11 +24,17 @@ const JobApply = ({job}: JobApplyProps) => {
             router.push(`/sign-in?redirectTo=/browse-jobs/${job._id}`);
         }
         else if(user.role==='seeker'){
+
+            // is premium user
+
+            const premiumResult=await getUserPremiumById(user.id)
+            console.log(premiumResult)
+
             // Number of jobs applied by this user
 
             const countResult=await getApplicationsCount(`applicantId=${user.id}`)
 
-            if(countResult.count >= 10) {
+            if(!premiumResult.premium && countResult.count >= 10) {
                 // ridrect to the payment page
                 router.push('/checkout')
                 return
